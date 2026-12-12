@@ -1,0 +1,35 @@
+{
+  "max_concurrent": 3,
+  "jobs": [
+    {
+      "id": "start",
+      "command": "echo 'ЗАПУСК DAG' && sleep 1",
+      "mutex": null,
+      "depends_on": []
+    },
+    {
+      "id": "db_worker_1",
+      "command": "echo 'DB 1: начало работы' && sleep 2 && echo 'DB 1: завершено'",
+      "mutex": "DB_LOCK",
+      "depends_on": ["start"]
+    },
+    {
+      "id": "db_worker_2",
+      "command": "echo 'DB 2: начало работы' && sleep 2 && echo 'DB 2: завершено'",
+      "mutex": "DB_LOCK",
+      "depends_on": ["start"]
+    },
+    {
+      "id": "free_worker",
+      "command": "echo 'Free: независимая задача' && sleep 1 && echo 'Free: завершено'",
+      "mutex": null,
+      "depends_on": ["start"]
+    },
+    {
+      "id": "finish",
+      "command": "echo 'DAG УСПЕШНО ЗАВЕРШЁН'",
+      "mutex": null,
+      "depends_on": ["db_worker_1", "db_worker_2", "free_worker"]
+    }
+  ]
+}
